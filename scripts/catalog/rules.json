@@ -1,0 +1,131 @@
+{
+  "_readme": "Business rules applied by scripts/catalog/update.mjs on every run. See scripts/catalog/README.md.",
+  "newItems": {
+    "windowDays": 30,
+    "notNewBrands": [
+      "GeekVape",
+      "UWell",
+      "Vaporesso",
+      "VooPoo",
+      "Foger"
+    ],
+    "_note": "Items created within windowDays of the run date show on the New Items tab. Hardware brands are left out: a new item number there is usually a restock."
+  },
+  "exclude": [
+    {
+      "brand": "Twist",
+      "_note": "No longer carried (Oct 26)"
+    },
+    {
+      "brand": "ANML",
+      "_note": "Removed on request (Oct 29)"
+    },
+    {
+      "brand": "Boner Bears",
+      "_note": "Removed on request (Oct 29)"
+    },
+    {
+      "brand": "GeekVape",
+      "lineContains": "Q Side-Fill",
+      "_note": "Removed on request (Oct 29); still in inventory exports"
+    },
+    {
+      "brand": "Vapetasia",
+      "_note": "No longer carried (Oct 30)"
+    },
+    {
+      "brand": "Ultra",
+      "lineContains": "Ultra Salts",
+      "flavorContains": "Cotton Candy",
+      "_note": "Removed on request (Nov 12)"
+    }
+  ],
+  "onlyList": {
+    "Pod Juice": [
+      "Pod Juice | Eliquid | 100ml | 3mg- Blue Razz Slushy",
+      "Pod Juice | Eliquid | 100ml | 3mg- Blue Razz Slushy Freeze",
+      "Pod Juice | Eliquid | 100ml | 3mg- Cotton Clouds",
+      "Pod Juice | Eliquid | 100ml | 3mg- Dubai",
+      "Pod Juice | Eliquid | 100ml | 3mg- Fruity Bears",
+      "Pod Juice | Eliquid | 100ml | 3mg- Glazed Donut Peblz",
+      "Pod Juice | Eliquid | 100ml | 3mg- Golden Custard",
+      "Pod Juice | Eliquid | 100ml | 3mg- Jewel Mint",
+      "Pod Juice | Eliquid | 100ml | 3mg- Jewel Mint Sapphire Freeze",
+      "Pod Juice | Eliquid | 100ml | 3mg- Jewel Tobacco",
+      "Pod Juice | Eliquid | 100ml | 3mg- Mango Strawberry Dragonfruit",
+      "Pod Juice | Eliquid | 100ml | 3mg- Mango Strawberry Dragonfruit Freeze",
+      "Pod Juice | Eliquid | 100ml | 3mg- Rocket Pop",
+      "Pod Juice | Eliquid | 100ml | 3mg- Strawberry Apple Watermelon",
+      "Pod Juice | Eliquid | 100ml | 3mg- Strawberry Apple Watermelon Freeze",
+      "Pod Juice | Eliquid | 100ml | 3mg- Strawberry Kiwi Pomberry",
+      "Pod Juice | Eliquid | 100ml | 6mg- Dubai",
+      "Pod Juice | Eliquid | 100ml | 6mg- Fruity Bears",
+      "Pod Juice | Eliquid | 100ml | 6mg- Fruity Bears Freeze",
+      "Pod Juice | Eliquid | 100ml | 6mg- Jewel Mint",
+      "Pod Juice | Eliquid | 100ml | 6mg- Jewel Mint Sapphire Freeze",
+      "Pod Juice | Eliquid | 100ml | 6mg- Mango Strawberry Dragonfruit",
+      "Pod Juice | Eliquid | 100ml | 6mg- Mango Strawberry Dragonfruit Freeze",
+      "Pod Juice | Eliquid | 100ml | 6mg- Strawberry Apple Watermelon",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Aloe Grape",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Aloe Grape Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Banana Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Clear",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Cola Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Cookies & Cream",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Frozen Strawberry",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Fruity Bears Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Grape Chew Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Jewel Mango",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Jewel Mint",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Jewel Mint Diamond",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Jewel Mint Lush Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Jewel Mint Sapphire",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Jewel Tobacco",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Rocket Pop",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Strawberry Apple Watermelon",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Strawberry Kiwi",
+      "Pod Juice SN | Eliquid | 30ml | 35mg- Virginia Tobacco",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Aloe Grape",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Aloe Grape Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Blue Razz Lemonade",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Blue Razz Slushy Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Cotton Clouds",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Fruity Bears Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Hawaiian",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Jewel Mango",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Jewel Menthol",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Jewel Mint",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Jewel Mint Diamond",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Jewel Mint Lush Freeze",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Jewel Mint Sapphire",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Jewel Tobacco",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Pink Burst Chew",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Rocket Pop",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Strawberry Apple Watermelon",
+      "Pod Juice SN | Eliquid | 30ml | 55mg- Virginia Tobacco",
+      "Pod Juice X RAZ | Eliquid | 100ml | 3mg- Blue Raz Gush",
+      "Pod Juice X RAZ | Eliquid | 100ml | 3mg- Strawberry Peach Gush",
+      "Pod Juice X RAZ | Eliquid | 100ml | 3mg- Watermelon Gush",
+      "Pod Juice X RAZ | Eliquid | 100ml | 6mg- Strawberry Peach Gush"
+    ]
+  },
+  "categoryByName": [
+    {
+      "nameContains": "Nixodine",
+      "category": "Nixodine",
+      "_note": "Nixodine tab (Dec 2)"
+    }
+  ],
+  "categoryOverrides": [
+    {
+      "nameStartsWith": "KUMI Six Scenic |",
+      "category": "Nicotine Disposable",
+      "_note": "one flavor was filed under ELiquid"
+    },
+    {
+      "nameStartsWith": "Kanva Botanicals | 12pk Display",
+      "category": "Botanicals",
+      "_note": "one flavor was filed under Kratom"
+    }
+  ]
+}
