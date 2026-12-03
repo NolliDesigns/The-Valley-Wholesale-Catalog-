@@ -72,6 +72,8 @@ main{max-width:1280px;margin:0 auto;padding:26px 20px 90px}
 .brand-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--pine);padding-bottom:7px;margin-bottom:12px}
 .brand-name{font-family:var(--disp);font-size:21px;font-weight:600;color:var(--pine)}
 .brand-meta{color:var(--muted);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.shop-all{display:inline-flex;align-items:center;gap:8px;margin-top:3px;background:none;border:1.5px solid var(--pine);border-radius:8px;padding:8px 14px;color:var(--pine);font-weight:700;font-size:13.5px;cursor:pointer;transition:background .15s}
+.shop-all:hover{background:var(--sand)}
 .badge-top-brand{background:var(--pine);color:var(--cream);font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:99px;padding:3px 9px;white-space:nowrap}
 .g-star{color:var(--brass);font-size:13px;flex:0 0 auto}
 .badge-new{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;background:var(--pine);color:var(--cream);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
@@ -732,6 +734,12 @@ function renderBrandSel(){
   sel.style.display = searchQ ? "none" : "";
 }
 $("#brandSel").addEventListener("change", e => { activeBrand = e.target.value; renderMain(); window.scrollTo({ top: 0 }); });
+$("#main").addEventListener("click", e => {
+  const btn = e.target.closest(".shop-all"); if (!btn) return;
+  activeCat = +btn.dataset.ci; activeBrand = btn.dataset.brand; searchQ = ""; $("#search").value = "";
+  renderChips(); renderBrandSel(); renderMain();
+  window.scrollTo({ top: 0 });
+});
 
 // ---------- main render ----------
 function groupHTML(c, ci, b, bi, g, gi, forceOpen){
@@ -805,9 +813,22 @@ function newItemsHTML(){
         <div class="variants"></div>
       </div>`;
     });
-    html += `</section>`;
+    html += shopAllHTML(blk.ci, blk.bi) + `</section>`;
   });
   return html;
+}
+
+// Product lines a brand shows on its category tab, including ones listed there via ALSO_LISTED.
+function brandLines(ci, bi){
+  return [...DATA[ci].b[bi].g.map((g, gi) => [ci, bi, gi]), ...(ALSO_IN[`${ci}.${bi}`] || [])];
+}
+// "Shop all" link from a New Items brand block to the brand on its own tab,
+// shown only when that tab has products beyond the new ones.
+function shopAllHTML(ci, bi){
+  const ids = brandLines(ci, bi).flatMap(([lc, lb, lg]) => DATA[lc].b[lb].g[lg].v.map((v, vi) => `${lc}.${lb}.${lg}.${vi}`));
+  if (ids.every(id => NEW_ITEM_IDS.has(id))) return "";
+  const b = DATA[ci].b[bi];
+  return `<button class="shop-all" type="button" data-ci="${ci}" data-brand="${esc(b.n)}">Shop all ${ids.length} ${esc(b.n)} products<span aria-hidden="true">→</span></button>`;
 }
 
 function renderMain(){
@@ -859,7 +880,7 @@ function renderMain(){
   let html = `<h1 class="cat-title">${esc(c.l)}</h1><p class="cat-sub">${c.b.length} brand${c.b.length === 1 ? "" : "s"} · ${skus} products</p>`;
   c.b.forEach((b, bi) => {
     if (activeBrand && b.n !== activeBrand) return;
-    const lines = [...b.g.map((g, gi) => [ci, bi, gi]), ...(ALSO_IN[`${ci}.${bi}`] || [])]
+    const lines = brandLines(ci, bi)
       .map(([lc, lb, lg]) => ({ lc, lb, lg, g: DATA[lc].b[lb].g[lg] }))
       .sort((x, y) => x.g.n.localeCompare(y.g.n, "en", { numeric: true, sensitivity: "base" }));
     const bs = lines.reduce((x, l) => x + l.g.v.length, 0);
