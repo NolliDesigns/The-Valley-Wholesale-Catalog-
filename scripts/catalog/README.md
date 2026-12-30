@@ -23,9 +23,15 @@ commit `public/catalog.html`, and merge to `main` (Vercel deploys `main`).
 ### What the export needs
 
 A CSV with these columns (any order): **Item Name, Brand, Selling Price,
-Product Category, Item ID, SKU**, and optionally **Status** and **Created
-Time**. Prices like `USD 45.00` are fine. Created Time is what puts items on
-the New Items tab; without it, `--add` treats the rows as created today.
+Item ID, SKU**, and optionally **Product Category, Status** and **Created
+Time**. The snake_case item list works too (`full_name`, `brand`, `price`,
+`zoho_item_id`, `sku`, `product_category`, `status`, `date_added`). Prices like
+`USD 45.00` are fine. Created Time is what puts items on the New Items tab;
+without it, `--add` treats the rows as created today.
+
+A blank Product Category is filled from the brand's category when the catalog
+has that brand in exactly one category (or from the item's current category),
+and the report lists each one. Set the category in inventory to make it stick.
 
 ## What happens automatically
 

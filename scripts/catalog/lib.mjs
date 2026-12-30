@@ -67,12 +67,27 @@ export function groupLabel(brand, prefix) {
   return shown.join(' | ') || prefix;
 }
 
-// An inventory export (CSV with Item Name, Brand, Selling Price, Product
-// Category, Status, Item ID, SKU, and optionally Created Time) -> rows.
+// An inventory export (CSV with Item Name, Brand, Selling Price, Item ID, SKU,
+// and optionally Product Category, Status, Created Time) -> rows.
+// Column names accepted for each field: Zoho's item export, and the
+// snake_case item list (full_name, price, zoho_item_id, date_added, ...).
+const COLUMNS = {
+  'Item Name': ['item name', 'full_name'],
+  'Brand': ['brand'],
+  'Selling Price': ['selling price', 'price', 'rate'],
+  'Product Category': ['product category', 'product_category'],
+  'Item ID': ['item id', 'zoho_item_id', 'item_id'],
+  'SKU': ['sku'],
+  'Status': ['status'],
+  'Created Time': ['created time', 'date_added', 'created_time'],
+};
+
 export function readExport(file) {
   const [head, ...body] = parseCsv(fs.readFileSync(file, 'utf-8'));
-  const col = name => { const i = head.findIndex(h => h.trim().toLowerCase() === name.toLowerCase()); return i; };
-  const need = ['Item Name', 'Brand', 'Selling Price', 'Product Category', 'Item ID', 'SKU'];
+  const names = head.map(h => h.trim().toLowerCase());
+  const col = field => { for (const n of COLUMNS[field]) { const i = names.indexOf(n); if (i >= 0) return i; } return -1; };
+  // Product Category may be present but blank; update.mjs can fill it from the brand.
+  const need = ['Item Name', 'Brand', 'Selling Price', 'Item ID', 'SKU'];
   const missing = need.filter(n => col(n) < 0);
   if (missing.length) throw new Error(`${path.basename(file)} is missing column(s): ${missing.join(', ')}`);
   const get = (r, n) => (col(n) < 0 ? '' : squash(r[col(n)] ?? ''));

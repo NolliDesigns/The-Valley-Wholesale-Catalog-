@@ -32,7 +32,7 @@ const rules = JSON.parse(fs.readFileSync(RULES, 'utf-8'));
 const site = readCatalog();
 const siteById = new Map(site.flat.map(i => [i.itemId, i]));
 const siteNewIds = new Set(site.NEW.map(p => site.byPos.get(p).itemId));
-const report = { warnings: [], excluded: [], notOnList: [], duplicates: [] };
+const report = { warnings: [], excluded: [], notOnList: [], duplicates: [], filledCategory: [] };
 
 // ---- 1. rows: the export, or the current catalog (+ the add file) ----
 const catalogRows = () => site.flat.map(i => ({ itemName: i.itemName, brand: i.brand, cat: i.cat, price: i.price, itemId: i.itemId, sku: i.sku, status: 'Active', created: null }));
@@ -47,6 +47,16 @@ else {
 const inactive = rows.filter(r => !/^active$/i.test(r.status));
 if (inactive.length) report.warnings.push(`${inactive.length} row(s) not Active were left off${inactive.some(r => siteById.has(r.itemId)) ? ' (any already listed are removed)' : ''}`);
 rows = rows.filter(r => /^active$/i.test(r.status));
+// Blank category: use the brand's category if the catalog has it in exactly one (or the item's current one).
+{
+  const brandCats = new Map();
+  site.flat.forEach(i => brandCats.set(norm(i.brand), new Set([...(brandCats.get(norm(i.brand)) || []), i.cat])));
+  for (const r of rows) if (!r.cat) {
+    const cats = [...(brandCats.get(norm(r.brand)) || [])];
+    const guess = siteById.get(r.itemId)?.cat || (cats.length === 1 ? cats[0] : '');
+    if (guess) { r.cat = guess; report.filledCategory.push(`${r.itemName} -> ${guess}`); }
+  }
+}
 rows = rows.filter(r => {
   const ok = r.itemName && r.brand && r.cat && r.itemId && r.sku && isFinite(r.price) && r.price > 0;
   if (!ok) report.warnings.push(`skipped (missing name/brand/category/ID/SKU or price not above $0): ${r.itemName || r.itemId} $${r.price}`);
@@ -169,6 +179,7 @@ if (priceChanges.length) out.push(`Price changes ${priceChanges.length}:`, ...ta
 if (moved.length) out.push(`Moved category ${moved.length}:`, ...tally(moved, x => `${x.a.brand} | ${x.a.group}: ${x.was} -> ${x.a.cat}`));
 if (report.excluded.length) out.push(`Kept off by rules.json ${report.excluded.length}:`, ...cap(report.excluded.map(s => '    ' + s), 12));
 if (report.notOnList.length) out.push(`Not on a brand's onlyList ${report.notOnList.length} (add to rules.json to list them):`, ...cap(report.notOnList.map(s => '    ' + s), 12));
+if (report.filledCategory.length) out.push(`Blank category filled from the brand's category ${report.filledCategory.length} (set it in inventory to make this permanent):`, ...cap(report.filledCategory.map(s => '    ' + s), 12));
 if (report.duplicates.length) out.push(`Duplicate listings skipped ${report.duplicates.length}:`, ...cap(report.duplicates.map(s => '    ' + s), 12));
 const lostTop = site.TOP.length - TOP.length, lostBrands = site.BRANDS.length - BRANDS.length;
 out.push(`Marks: Bestseller ${TOP.length}${lostTop ? ` (${lostTop} went with removed products)` : ''}, Top Brand ${BRANDS.length}${lostBrands ? ` (${lostBrands} went with removed brands)` : ''}, New ${NEW.length} (since ${SINCE})`);
