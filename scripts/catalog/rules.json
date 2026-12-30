@@ -38,6 +38,11 @@
       "lineContains": "Ultra Salts",
       "flavorContains": "Cotton Candy",
       "_note": "Removed on request (Nov 12)"
+    },
+    {
+      "brand": "BLEND",
+      "lineContains": "Blend Singles RTV",
+      "_note": "Removed on request (Dec 30)"
     }
   ],
   "onlyList": {
