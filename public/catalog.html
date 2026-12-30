@@ -1121,8 +1121,13 @@ function buildCsv(m, now = new Date()){
   const orderDate = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
   const reference = orderReference(now);
   const notes = [`Catalog order from ${m.name}`, m.phone, m.email, m.notes].filter(Boolean).join(" | ");
+  // Drop-ship lines (SKU contains DRSH) go first so they sit together at the
+  // top of the sales order; each group keeps the order pad's order.
+  const isDropShip = l => /DRSH/i.test(l.sku || "");
+  const lines = cartLines();
+  const ordered = [...lines.filter(isDropShip), ...lines.filter(l => !isDropShip(l))];
   // Every row repeats the order-level fields; the import groups them by number.
-  const rows = cartLines().map(l => ({
+  const rows = ordered.map(l => ({
     "Order Date": orderDate,
     "SalesOrder Number": reference,
     "Status": "draft",
